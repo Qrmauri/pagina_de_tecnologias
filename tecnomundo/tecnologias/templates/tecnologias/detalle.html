@@ -1,0 +1,15 @@
+{% extends "tecnologias/base.html" %}
+{% block titulo %}{{ tecnologia.nombre }} — TecnoMundo{% endblock %}
+
+{% block contenido %}
+<div class="detalle-card">
+  <div class="icono-grande">{{ tecnologia.icono }}</div>
+  <h1>{{ tecnologia.nombre }}</h1>
+  <div class="meta">
+    <strong>Año:</strong> {{ tecnologia.anio }} &nbsp;|&nbsp;
+    <strong>Creador(es):</strong> {{ tecnologia.inventor }}
+  </div>
+  <p>{{ tecnologia.descripcion }}</p>
+  <a class="btn" href="{% url 'tecnologias:listado' %}">&larr; Volver al listado</a>
+</div>
+{% endblock %}

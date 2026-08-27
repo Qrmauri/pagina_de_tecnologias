@@ -1,0 +1,27 @@
+{% extends "tecnologias/base.html" %}
+{% block titulo %}Inicio — TecnoMundo{% endblock %}
+
+{% block contenido %}
+<section class="hero">
+  <h1>Tecnologías que Cambiaron el Mundo</h1>
+  <p>
+    Un recorrido por los inventos y avances que transformaron la manera en que
+    vivimos, trabajamos y nos comunicamos.
+  </p>
+</section>
+
+<section class="grid">
+  {% for t in destacadas %}
+    <a class="card" href="{% url 'tecnologias:detalle' t.id %}">
+      <div class="icono">{{ t.icono }}</div>
+      <span class="anio">{{ t.anio }}</span>
+      <h3>{{ t.nombre }}</h3>
+      <p>{{ t.resumen }}</p>
+    </a>
+  {% endfor %}
+</section>
+
+<p style="text-align:center; margin-top: 2rem;">
+  <a class="btn" href="{% url 'tecnologias:listado' %}">Ver listado completo</a>
+</p>
+{% endblock %}
