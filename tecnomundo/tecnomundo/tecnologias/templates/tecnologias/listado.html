@@ -1,0 +1,20 @@
+{% extends "tecnologias/base.html" %}
+{% block titulo %}Listado — TecnoMundo{% endblock %}
+
+{% block contenido %}
+<section class="hero">
+  <h1>Listado de Tecnologías</h1>
+  <p>Explora cada tecnología para conocer su historia y su impacto.</p>
+</section>
+
+<section class="grid">
+  {% for t in tecnologias %}
+    <a class="card" href="{% url 'tecnologias:detalle' t.id %}">
+      <div class="icono">{{ t.icono }}</div>
+      <span class="anio">{{ t.anio }}</span>
+      <h3>{{ t.nombre }}</h3>
+      <p>{{ t.resumen }}</p>
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

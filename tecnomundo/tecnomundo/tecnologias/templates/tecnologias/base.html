@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Tecnologías que Cambiaron el Mundo{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'tecnologias/css/estilos.css' %}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="marca">🌍 TecnoMundo</div>
+    <nav>
+      <a href="{% url 'tecnologias:inicio' %}">Inicio</a>
+      <a href="{% url 'tecnologias:listado' %}">Listado</a>
+      <a href="{% url 'tecnologias:acerca' %}">Acerca de</a>
+      <a href="{% url 'tecnologias:contacto'%}">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer>
+    &copy; {% now "Y" %} TecnoMundo — Proyecto académico INACAP
+  </footer>
+</body>
+</html>
